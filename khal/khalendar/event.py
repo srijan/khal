@@ -298,9 +298,10 @@ class Event:
                 "right_arrow": "\N{RIGHTWARDS ARROW}",
                 "cancelled": "\N{CROSS MARK}",
                 "confirmed": "\N{HEAVY CHECK MARK}",
-                "tentative": "?",
-                "declined": "\N{CROSS MARK}",
-                "accepted": "\N{HEAVY CHECK MARK}",
+                "tentative": "\N{CIRCLE WITH LEFT HALF BLACK}",
+                "declined": "\N{BALLOT X}",
+                "accepted": "\N{CHECK MARK}",
+                "needs_action": "?",
             }
         else:
             return {
@@ -312,9 +313,10 @@ class Event:
                 "right_arrow": "->",
                 "cancelled": "X",
                 "confirmed": "V",
-                "tentative": "?",
+                "tentative": "~",
                 "declined": "X",
                 "accepted": "V",
+                "needs_action": "?",
             }
 
     @property
@@ -598,6 +600,8 @@ class Event:
             partstatstr = self.symbol_strings["tentative"]
         elif partstat == "DECLINED":
             partstatstr = self.symbol_strings["declined"]
+        elif partstat == "NEEDS-ACTION":
+            partstatstr = self.symbol_strings["needs_action"]
         else:
             partstatstr = ""
         return partstatstr
