@@ -838,7 +838,11 @@ class Event:
 
     @property
     def partstat(self) -> str | None:
-        for attendee in self._vevents[self.ref].get("ATTENDEE", []):
+        attendees = self._vevents[self.ref].get("ATTENDEE", [])
+        # icalendar returns a lone ATTENDEE as a single value, not a list.
+        if not isinstance(attendees, list):
+            attendees = [attendees]
+        for attendee in attendees:
             for address in self.addresses:
                 if attendee == "mailto:" + address:
                     return attendee.params.get("PARTSTAT", "")
